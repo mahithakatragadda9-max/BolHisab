@@ -32,8 +32,9 @@ import ManagementPages, {
 import "./App.css";
 import { translate, type DashboardLanguage } from "./translations";
 import AiraLive from "./components/AiraLive";
+import { API_BASE, apiUrl } from "./api";
 
-const API_BASE = "";
+
 
 type PreviewItem = {
   productId: string;
@@ -150,7 +151,7 @@ function App() {
     if (!message.trim()) return;
 
     try {
-      const response = await fetch("/api/assistant/speak", {
+      const response = await fetch(apiUrl("/api/assistant/speak"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message, language }),

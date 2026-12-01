@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { GoogleGenAI, Modality } from "@google/genai";
 import { ArrowLeft, Mic, Phone, PhoneOff, Volume2 } from "lucide-react";
 import "./AiraLive.css";
+import { apiUrl } from "../api";
 
 type Props = { onBack: () => void };
 
@@ -77,7 +78,7 @@ export default function AiraLive({ onBack }: Props) {
   async function startSession() {
     try {
       setStatus("Connecting to AIRA...");
-      const tokenResponse = await fetch("/api/assistant/live-token", { method: "POST" });
+      const tokenResponse = await fetch(apiUrl("/api/assistant/live-token"), { method: "POST" });
       const tokenData = await tokenResponse.json();
       if (!tokenResponse.ok || !tokenData.success || !tokenData.token) {
         throw new Error(tokenData.error || "Could not get a secure live token.");
@@ -128,8 +129,7 @@ You can only read business data. Never create, update or delete transactions.`,
                     throw new Error("Business question is empty.");
                   }
 
-                  const response = await fetch(
-                    "/api/assistant/business-query",
+                  const response = await fetch(apiUrl("/api/assistant/business-query"),
                     {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },

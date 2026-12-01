@@ -9,7 +9,7 @@ export type ManagementPage =
     | "inventory"
     | "settings";
 
-const API_BASE = "";
+import { API_BASE } from "./api";
 
 type Customer = {
     id: string;

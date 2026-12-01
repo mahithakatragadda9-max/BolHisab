@@ -13,7 +13,7 @@ const app = express();
 const PORT = Number(process.env.PORT) || 4000;
 
 app.use(cors({
-  origin: ["http://localhost:5173", "http://localhost:3000"]
+  origin: ["http://localhost:5173", "http://localhost:3000", "https://client-nine-pink-69.vercel.app"]
 }));
 app.use(express.json({ limit: "1mb" }));
 app.use("/api/customers", customerRoutes);

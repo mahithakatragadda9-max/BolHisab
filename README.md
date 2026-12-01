@@ -200,7 +200,43 @@ BolHisab aims to reduce the complexity of bookkeeping and make AI-powered busine
 - Demo Video: https://youtu.be/3TdTrlZoc60
 
 *Deployment note: The Vercel URL currently serves the frontend preview. Backend-dependent functionality requires a separately deployed and connected backend.*
+### Run Locally Without Docker
 
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/mahithakatragadda9-max/BolHisab.git
+cd BolHisab
+```
+
+**2. Configure the backend**
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file using `.env.example` and configure your Gemini API key.
+
+**3. Start the backend**
+
+```bash
+npm run dev
+```
+
+The backend runs on `http://localhost:4000`.
+
+**4. Start the frontend in another terminal**
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+The Vite development proxy forwards `/api` requests to the local backend.
 ## Author
 
 **Mahitha Katragadda**

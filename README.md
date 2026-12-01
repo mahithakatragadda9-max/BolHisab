@@ -71,6 +71,7 @@ With AIRA, its conversational voice assistant, and a dedicated voice transaction
 | AI | Google Gemini API, Gemini Live API |
 | Containerization | Docker, Docker Compose |
 | Frontend Hosting | Vercel |
+| Backend Hosting | Render |
 
 ## Architecture
 
@@ -122,9 +123,11 @@ BolHisab/
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js and npm
 - Git
-- Docker Desktop
+- Docker Desktop (optional, for Docker setup)
+- Google Gemini API key (for Gemini-powered features)
 
 ### Clone the repository
 
@@ -135,7 +138,19 @@ cd BolHisab
 
 ### Configure environment variables
 
-Create `server/.env` using `server/.env.example` as a reference.
+Navigate to the `server` directory:
+
+```bash
+cd server
+```
+
+Install backend dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file using `.env.example` as a reference.
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
@@ -145,6 +160,38 @@ PORT=4000
 
 Keep your API key private. Never commit `.env` to GitHub.
 
+### Run Locally Without Docker
+
+**1. Start the backend**
+
+From the `server` directory:
+
+```bash
+npm run dev
+```
+
+The backend runs on:
+
+`http://localhost:4000`
+
+**2. Start the frontend**
+
+Open a second terminal from the project root:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the application at:
+
+`http://localhost:5173`
+
+The Vite development proxy forwards `/api` requests to the local backend.
+
+The SQLite database is initialized automatically when the backend starts.
+
 ### Run with Docker
 
 From the project root:
@@ -153,16 +200,31 @@ From the project root:
 docker compose up --build
 ```
 
-Open:
+Open the frontend at:
 
-- Frontend: http://localhost:3000
-- Backend: http://localhost:4000
+`http://localhost:3000`
 
-To stop:
+The backend runs inside the Docker Compose network.
+
+To stop the containers:
 
 ```bash
 docker compose down
 ```
+
+## Deployment
+
+BolHisab is deployed using:
+
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** SQLite
+
+The deployed frontend communicates with the backend through the configured API endpoint.
+
+**Live Application:**
+
+https://client-nine-pink-69.vercel.app
 
 ## Current Development Status
 
@@ -178,7 +240,7 @@ BolHisab is an evolving prototype.
 - AIRA live voice interaction.
 
 **Planned enhancements**
-- Integrate AIRA with business-data APIs.
+- Extend AIRA's integration with business-data APIs.
 - Enable end-to-end voice-driven transaction execution through AIRA.
 - Add transaction correction, cancellation and recovery workflows.
 - Improve multilingual speech testing.
@@ -195,48 +257,10 @@ BolHisab aims to reduce the complexity of bookkeeping and make AI-powered busine
 
 ## Project Links
 
-- GitHub: https://github.com/mahithakatragadda9-max/BolHisab
-- Live Frontend Preview: https://client-nine-pink-69.vercel.app
-- Demo Video: https://youtu.be/3TdTrlZoc60
+- **GitHub:** https://github.com/mahithakatragadda9-max/BolHisab
+- **Live Application:** https://client-nine-pink-69.vercel.app
+- **Demo Video:** https://youtu.be/3TdTrlZoc60
 
-*Deployment note: The Vercel URL currently serves the frontend preview. Backend-dependent functionality requires a separately deployed and connected backend.*
-### Run Locally Without Docker
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/mahithakatragadda9-max/BolHisab.git
-cd BolHisab
-```
-
-**2. Configure the backend**
-
-```bash
-cd server
-npm install
-```
-
-Create a `.env` file using `.env.example` and configure your Gemini API key.
-
-**3. Start the backend**
-
-```bash
-npm run dev
-```
-
-The backend runs on `http://localhost:4000`.
-
-**4. Start the frontend in another terminal**
-
-```bash
-cd client
-npm install
-npm run dev
-```
-
-Open `http://localhost:5173`.
-
-The Vite development proxy forwards `/api` requests to the local backend.
 ## Author
 
 **Mahitha Katragadda**

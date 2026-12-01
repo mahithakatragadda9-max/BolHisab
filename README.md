@@ -2,6 +2,8 @@
 
 **Your business. Your language. Your voice.**
 
+<sub>🚀 **Live Application:** https://client-nine-pink-69.vercel.app</sub>
+
 BolHisab is an AI-powered bookkeeping assistant designed to simplify everyday business management for Kirana stores and small retailers in India.
 
 It combines conversational AI, voice-based transaction recording and a simple business dashboard to help shopkeepers manage sales, customer credit, payments and inventory without complicated accounting workflows.
